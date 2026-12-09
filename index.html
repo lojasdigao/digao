@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investimentos Digão Burgers</title>
+<meta name="claude:search" content="Página de apresentação dos investimentos de uma loja franqueada de hambúrguer em um shopping. Mostra o total investido, fotos de antes e depois da fachada, totem, obras de manutenção, eventos e o contrato de marketing com o shopping. Visual vermelho e amarelo com fundo pontilhado, no estilo de material de marca de fast food.">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: orgulhoso e direto, como um franqueado mostrando a loja ao dono da marca.
+IDEA: um encarte de campanha Digão: faixas chapadas de cor, fundo pontilhado, selos redondos.
+PICTURE: a fachada antes e depois, com um controle para arrastar entre as duas.
+COLOUR and TYPE: vermelho #DA3815, amarelo #F4C85D, marrom #271A14; Intro Rust nos títulos, Intro Script nos detalhes, Open Sans no texto.
+LAYOUT: faixas de cor de ponta a ponta, uma por investimento, terminando no grande destaque de marketing.
+*/
+@font-face{font-family:"Intro Rust";src:url(fonts/IntroRust.otf)}
+@font-face{font-family:"Intro Script";src:url(fonts/IntroScript.otf)}
+:root{color-scheme:light;--v:#DA3815;--a:#F4C85D;--m:#271A14;--c:#FBF1D9;--k:#C7A06A}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--c);color:var(--m);font:17px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px);position:relative}
+.in{max-width:1240px;margin:0 auto;position:relative}
+.dots{background-image:radial-gradient(var(--dc) 2.2px,transparent 2.6px),radial-gradient(var(--dc2) 1.6px,transparent 2px);background-size:46px 46px,31px 31px;background-position:0 0,17px 11px}
+.red{background-color:var(--v);color:var(--c);--dc:rgba(244,200,93,.45);--dc2:rgba(39,26,20,.35)}
+.yel{background-color:var(--a);--dc:rgba(218,56,21,.28);--dc2:rgba(39,26,20,.22)}
+.brn{background:var(--m);color:var(--c)}
+.crm{background:var(--c)}
+h1,h2,.num{font-family:"Intro Rust","Open Sans",sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,76px);color:var(--a)}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.brn h2,.red h2{color:var(--c)}
+.eb{font-family:"Intro Script",cursive;font-size:clamp(26px,3vw,36px);color:var(--v);margin:0 0 6px}
+.red .eb{color:var(--c)}.brn .eb{color:var(--a)}
+.num{white-space:nowrap}
+p{max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--m);display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;color:var(--c);text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:99px}
+nav a:hover,nav a:focus-visible{background:var(--v);outline:none}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero .logo{width:100%;max-width:460px;justify-self:center;filter:drop-shadow(0 18px 30px rgba(39,26,20,.35))}
+.total{font-size:clamp(56px,9vw,120px);color:var(--a);margin:22px 0 4px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.kpi{background:var(--m);border-radius:22px;padding:18px 20px;color:var(--c)}
+.kpi .num{font-size:clamp(24px,2.4vw,32px);color:var(--a)}
+.kpi div+div{font-size:15px;margin-top:4px}
+.ba{position:relative;aspect-ratio:4/3;max-height:78vh;margin:28px auto 0;border-radius:28px;overflow:hidden;border:8px solid var(--c);box-shadow:0 24px 60px rgba(39,26,20,.4);touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .after{clip-path:inset(0 0 0 var(--x,50%))}
+.ba .bar{position:absolute;top:0;bottom:0;left:var(--x,50%);width:8px;margin-left:-4px;background:var(--a)}
+.ba .knob{position:absolute;top:50%;left:var(--x,50%);width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--a);color:var(--m);display:grid;place-items:center;font-weight:800;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.tag{position:absolute;bottom:18px;padding:10px 18px;border-radius:16px;font-family:"Intro Rust",sans-serif;font-size:clamp(20px,3vw,34px);line-height:1}
+.tag small{display:block;font-family:"Intro Script",cursive;font-size:.6em;margin-top:4px;text-transform:none}
+.tag.b{left:18px;background:var(--m);color:var(--c)}.tag.d{right:18px;background:var(--v);color:var(--a)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba:has(input:focus-visible) .knob{outline:4px solid var(--m)}
+.row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:28px}
+.row.rev{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.ph{border-radius:24px;overflow:hidden;border:6px solid var(--c);box-shadow:0 16px 40px rgba(39,26,20,.3);background:var(--m)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.pair{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.pair .ph{aspect-ratio:auto;height:clamp(260px,34vw,440px)}
+.val{border-left:8px solid var(--v);padding:4px 0 4px 18px;margin-bottom:22px}
+.brn .val{border-color:var(--a)}
+.val .num{font-size:clamp(34px,4vw,54px);color:var(--v)}
+.brn .val .num{color:var(--a)}
+.val b{display:block;font-size:19px}
+.val span{font-size:15px}
+.grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.grid6 .ph{aspect-ratio:1/1;border-width:5px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:16px}
+th{text-align:left;font-size:13px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;border-bottom:3px solid var(--m)}
+td{padding:12px;border-bottom:2px solid #E2C98F}
+td.r,th.r{text-align:right;white-space:nowrap}
+td.r{font-family:"Intro Rust",sans-serif;font-size:19px}
+tr.tot td{background:var(--v);color:var(--a);font-family:"Intro Rust",sans-serif;font-size:20px;border:0}
+.pill{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pill i{width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.types{display:grid;gap:22px;margin-top:36px}
+.type .top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin-bottom:8px}
+.type .top .num{font-size:28px}
+.type .top .who{flex:1;font-size:15px}
+.track{height:28px;background:#EAD9AE;border-radius:14px;overflow:hidden}
+.track div{height:100%;border-radius:14px;width:0;transition:width 1.2s cubic-bezier(.16,1,.3,1)}
+.seen .track div{width:var(--w)}
+.final{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:24px}
+.big60{font-size:clamp(52px,8vw,108px);color:var(--a)}
+.mbar{height:44px;background:rgba(251,241,217,.3);border-radius:22px;overflow:hidden;margin-top:28px}
+.mbar div{height:100%;background:var(--a);border-radius:22px;width:0;transition:width 1.4s cubic-bezier(.16,1,.3,1) .2s}
+.seen .mbar div{width:38.33%}
+.mleg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:12px;font-family:"Intro Rust",sans-serif;font-size:clamp(16px,2vw,22px)}
+.mleg span:first-child{color:var(--a)}
+.cap{font-family:"Intro Script",cursive;font-size:24px;text-align:center;margin-top:10px}
+.next{display:grid;gap:18px;margin-top:28px}
+.next div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
+.next .num{font-size:clamp(28px,3.4vw,42px);color:var(--v)}
+.slogan{font-family:"Intro Script",cursive;font-size:clamp(36px,5.5vw,68px);color:var(--v);margin:36px 0 0;line-height:1.1}
+.close{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.close img{width:clamp(160px,22vw,300px)}
+video{width:100%;border-radius:24px;border:6px solid var(--c);background:#000;margin-top:24px}
+footer{background:var(--m);color:var(--c);text-align:center;padding:22px;font-size:14px}
+.rv{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s ease}
+.rv.seen{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}.track div,.mbar div{transition:none}html{scroll-behavior:auto}}
+@media(max-width:820px){.hero,.row,.row.rev,.final,.close{grid-template-columns:minmax(0,1fr)}.hero .logo{max-width:280px}.close img{justify-self:center}}
+@media(max-width:600px){.kpis{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}.grid6{grid-template-columns:repeat(2,minmax(0,1fr))}.ba{aspect-ratio:3/4}
+table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:2px solid #E2C98F}.stack td{display:block;border:0;padding:2px 0;text-align:start}.type .top .who{flex-basis:100%;order:5}.stack td:empty{display:none}tr.tot td{padding-inline:12px}.next div{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header class="band red dots">
+  <div class="in hero">
+    <img class="logo" src="marca/logo-amarelo.png" alt="Logo Digão Burgers, desde 1997">
+    <div>
+      <p class="eb">Loja franqueada · shopping</p>
+      <h1>Tudo o que já investimos na nossa loja</h1>
+      <div class="num total" id="total">R$ 124.000</div>
+      <div style="font-weight:600">investidos e contratados para a loja desde 2023</div>
+      <div class="kpis">
+        <div class="kpi"><div class="num">6</div><div>investimentos, além do patrocínio da Semana Geek</div></div>
+        <div class="kpi"><div class="num">3</div><div>frentes: marketing, investimento e manutenção</div></div>
+        <div class="kpi"><div class="num">R$ 60.000</div><div>em marketing contratados até 2031</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav aria-label="Seções">
+  <a href="#antes-depois">Antes e depois</a><a href="#totem">Totem</a><a href="#estrutura">Estrutura</a><a href="#resumo">Resumo</a><a href="#eventos">Eventos</a><a href="#marketing">Marketing</a><a href="#video">Vídeo</a>
+</nav>
+
+<section class="band yel dots" id="antes-depois">
+  <div class="in">
+    <p class="eb">Nova branding + TVs</p>
+    <h2>A loja ganhou uma nova cara</h2>
+    <p>Arraste para comparar a fachada de 2021 com a fachada de hoje.</p>
+    <div class="ba rv" id="ba">
+      <img src="fotos/fachada-2021.jpg" alt="Fachada antiga da loja Digão Lanches em 2021">
+      <img class="after" src="fotos/fachada-nova.jpg" alt="Fachada nova da loja Digão Burgers com TVs no cardápio">
+      <div class="tag b">Antes<small>Digão Lanches · 2021</small></div>
+      <div class="tag d">Depois<small>Nova branding + TVs</small></div>
+      <div class="bar"></div><div class="knob" aria-hidden="true">⇆</div>
+      <input type="range" min="0" max="100" value="50" id="baR" aria-label="Comparar antes e depois">
+    </div>
+    <div class="row rv">
+      <div class="pair">
+        <div class="ph"><img src="fotos/fachada-tvs.jpg" alt="Letreiro novo e as TVs com o cardápio"></div>
+        <div class="ph"><img src="fotos/equipe-fachada.jpg" alt="Equipe em frente à fachada nova" style="object-position:center 40%"></div>
+      </div>
+      <div>
+        <div class="val"><div class="num">R$ 8.000</div><b>Nova branding</b><span>jul/2023</span></div>
+        <div class="val"><div class="num">R$ 16.000</div><b>7 TVs de 50" no cardápio</b><span>jul/2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band crm" id="totem">
+  <div class="in">
+    <p class="eb">Autoatendimento</p>
+    <h2>Totem para o cliente pedir sozinho</h2>
+    <div class="row rv">
+      <div class="ph"><img src="fotos/totem.jpg" alt="Totem de autoatendimento no balcão"></div>
+      <div>
+        <div class="val"><div class="num">R$ 10.000</div><b>Totem de pedidos</b><span>jul/2026</span></div>
+        <p>Mais agilidade no atendimento e menos fila no balcão.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band brn" id="estrutura">
+  <div class="in">
+    <p class="eb">Manutenção da estrutura</p>
+    <h2>O que o cliente não vê</h2>
+    <div class="row rev rv">
+      <div>
+        <div class="val"><div class="num">R$ 15.000</div><b>Plataforma</b><span>ago/2026</span></div>
+        <div class="val"><div class="num">R$ 15.000</div><b>Dutos e dampers</b><span>out/2026</span></div>
+        <p>Estrutura, exaustão e ventilação em dia para a cozinha funcionar com segurança.</p>
+      </div>
+      <div class="grid6" id="g6"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band crm" id="resumo">
+  <div class="in">
+    <p class="eb">O que foi investido</p>
+    <h2>Investimentos desde 2023</h2>
+    <table class="stack rv">
+      <thead><tr><th>Quando</th><th>Investimento</th><th>Tipo</th><th class="r">Valor</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+    <div class="types rv" id="types"></div>
+  </div>
+</section>
+
+<section class="band yel dots" id="eventos">
+  <div class="in">
+    <p class="eb">Marca presente</p>
+    <h2>Nos eventos do shopping</h2>
+    <div class="row rv">
+      <div class="pair" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+        <div class="ph"><img src="fotos/evento-balao-1.jpg" alt="Balão inflável do Digão na entrada do shopping" style="object-position:65% center"></div>
+        <div class="ph"><img src="fotos/evento-balao-2.jpg" alt="Balão inflável do Digão na entrada decorada do shopping durante um evento" style="object-position:center 58%"></div>
+      </div>
+      <div>
+        <div class="val"><div class="num">Semana Geek</div><b>Patrocinador oficial</b></div>
+        <p>Participamos com frequência dos eventos do shopping, expondo a marca Digão para quem passa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band red dots" id="marketing">
+  <div class="in">
+    <p class="eb">Contrato com o shopping · 2026 a 2031</p>
+    <h2>Investindo pesado em marketing no shopping</h2>
+    <div class="final rv">
+      <div>
+        <div class="num big60">R$ 60.000</div>
+        <p style="font-size:20px;font-weight:600">em divulgação da marca até 2031, R$ 1.000 por mês.</p>
+        <div class="mbar" role="img" aria-label="R$ 23.000 já em uso de R$ 60.000"><div></div></div>
+        <div class="mleg"><span>R$ 23.000 já em uso</span><span>R$ 37.000 nos próximos anos</span></div>
+      </div>
+      <div>
+        <div class="ph" style="aspect-ratio:1/1"><img src="fotos/adesivos-portas.jpg" alt="Adesivos do Digão nas portas de entrada do shopping" style="object-position:center 62%"></div>
+        <div class="cap">Adesivos nas portas do shopping</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band yel">
+  <div class="in close">
+    <div>
+      <p class="eb">Os próximos anos</p>
+      <h2>A marca Digão cada vez mais vista no shopping</h2>
+      <div class="next rv">
+        <div><span class="num">R$ 23.000</span><span>já investidos em adesivos nas portas de entrada do shopping (dez/26 a ago/27)</span></div>
+        <div><span class="num">R$ 37.000</span><span>para novas ações de divulgação da marca no shopping</span></div>
+        <div><span class="num">Até 2031</span><span>R$ 1.000 por mês de marketing garantidos no contrato</span></div>
+      </div>
+      <p class="slogan">Mais tempo para o que é ão!</p>
+    </div>
+    <img src="marca/logo-vermelho.png" alt="Logo Digão Burgers">
+  </div>
+</section>
+
+<section class="band brn" id="video">
+  <div class="in">
+    <p class="eb">Para assistir</p>
+    <h2>O vídeo da apresentação</h2>
+    <video src="video.mp4" controls preload="metadata" playsinline></video>
+  </div>
+</section>
+<footer>Digão Burgers · desde 1997</footer>
+
+<script>
+{
+const brl=v=>'R$ '+v.toLocaleString('pt-BR');
+const inv=[
+ ['jul/2023','Nova branding','Marketing',8000],
+ ['jul/2025','7 TVs de 50"','Investimento',16000],
+ ['jul/2026','Totem','Investimento',10000],
+ ['2026 a 2031','Contrato de marketing (shopping)','Marketing',60000],
+ ['ago/2026','Plataforma','Manutenção',15000],
+ ['out/2026','Dutos e dampers','Manutenção',15000]];
+const cores={Marketing:'#DA3815',Investimento:'#271A14',Manutenção:'#C7A06A'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const total=inv.reduce((a,r)=>a+r[3],0);
+document.getElementById('tb').innerHTML=inv.map(r=>`<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b></td><td><span class="pill" style="--pc:${cores[r[2]]}"><i></i>${esc(r[2])}</span></td><td class="r">${brl(r[3])}</td></tr>`).join('')
+ +`<tr><td>out/2026</td><td><b>Semana Geek</b></td><td></td><td class="r" style="font-family:'Open Sans';font-size:15px;font-weight:700;color:#DA3815">Patrocinador oficial</td></tr>`
+ +`<tr class="tot"><td>Total</td><td></td><td></td><td class="r">${brl(total)}</td></tr>`;
+document.getElementById('types').innerHTML=['Marketing','Investimento','Manutenção'].map((t,i)=>{
+ const rs=inv.filter(r=>r[2]===t),v=rs.reduce((a,r)=>a+r[3],0),p=Math.round(v/total*100);
+ return `<div class="type"><div class="top"><span class="num" style="color:${i===2?'#9A7442':cores[t]}">${t}</span><span class="who">${rs.map(r=>esc(r[1])).join(' · ')}</span><span class="num">${brl(v)}</span><b>${p}%</b></div><div class="track"><div style="--w:${p}%;background:${cores[t]}"></div></div></div>`}).join('');
+const fotos=[['plataforma','Montagem da estrutura da plataforma','center 35%'],['plataforma-pronta','Plataforma pronta com guarda-corpo amarelo','center'],['dutos','Trabalho nos dutos acima do forro','center 45%'],['damper-1','Damper novo instalado no duto','center'],['damper-2','Damper instalado no duto de exaustão','center 40%'],['exaustao-telhado','Manutenção da exaustão no telhado','center 45%']];
+document.getElementById('g6').innerHTML=fotos.map(f=>`<div class="ph"><img loading="lazy" src="fotos/${f[0]}.jpg" alt="${esc(f[1])}" style="object-position:${f[2]}"></div>`).join('');
+const ba=document.getElementById('ba'),r=document.getElementById('baR');
+const set=()=>ba.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{threshold:.15});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('seen'));
+}
+</script>
+</body>
+</html>
