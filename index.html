@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Investimentos Digão Burgers</title>
-<meta name="claude:search" content="Página de apresentação dos investimentos de uma loja franqueada de hambúrguer em um shopping. Mostra o total investido, fotos de antes e depois da fachada, totem, obras de manutenção, eventos e o contrato de marketing com o shopping. Visual vermelho e amarelo com fundo pontilhado, no estilo de material de marca de fast food.">
+<meta name="claude:search" content="Página de apresentação dos investimentos de uma loja franqueada de hambúrguer em um shopping. Mostra o total investido, a divulgação nos lavatórios, fotos de antes e depois da fachada, totem, obras de manutenção, eventos e o contrato de marketing com o shopping. Visual vermelho e amarelo com fundo pontilhado, no estilo de material de marca de fast food.">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 /*
@@ -116,10 +116,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div>
       <p class="eb">Loja franqueada · shopping</p>
       <h1>Tudo o que já investimos na nossa loja</h1>
-      <div class="num total" id="total">R$ 124.000</div>
-      <div style="font-weight:600">investidos e contratados para a loja desde 2023</div>
+      <div class="num total" id="total">R$ 175.000</div>
+      <div style="font-weight:600">investidos e contratados para a loja desde 2021</div>
       <div class="kpis">
-        <div class="kpi"><div class="num">6</div><div>investimentos, além do patrocínio da Semana Geek</div></div>
+        <div class="kpi"><div class="num">7</div><div>investimentos, além do patrocínio da Semana Geek</div></div>
         <div class="kpi"><div class="num">3</div><div>frentes: marketing, investimento e manutenção</div></div>
         <div class="kpi"><div class="num">R$ 60.000</div><div>em marketing contratados até 2031</div></div>
       </div>
@@ -127,7 +127,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div>
 </header>
 <nav aria-label="Seções">
-  <a href="#antes-depois">Antes e depois</a><a href="#totem">Totem</a><a href="#estrutura">Estrutura</a><a href="#resumo">Resumo</a><a href="#eventos">Eventos</a><a href="#marketing">Marketing</a><a href="#video">Vídeo</a>
+  <a href="#antes-depois">Antes e depois</a><a href="#totem">Totem</a><a href="#estrutura">Estrutura</a><a href="#resumo">Resumo</a><a href="#lavatorios">Lavatórios</a><a href="#eventos">Eventos</a><a href="#marketing">Marketing</a><a href="#video">Vídeo</a>
 </nav>
 
 <section class="band yel dots" id="antes-depois">
@@ -188,12 +188,26 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <section class="band crm" id="resumo">
   <div class="in">
     <p class="eb">O que foi investido</p>
-    <h2>Investimentos desde 2023</h2>
+    <h2>Investimentos desde 2021</h2>
     <table class="stack rv">
       <thead><tr><th>Quando</th><th>Investimento</th><th>Tipo</th><th class="r">Valor</th></tr></thead>
       <tbody id="tb"></tbody>
     </table>
     <div class="types rv" id="types"></div>
+  </div>
+</section>
+
+<section class="band crm" id="lavatorios">
+  <div class="in">
+    <p class="eb">Marketing contínuo</p>
+    <h2>A marca nos lavatórios da praça de alimentação</h2>
+    <div class="row rv">
+      <div class="ph"><img src="fotos/lavatorios.jpg" alt="Painel do Digão nos lavatórios da praça de alimentação do shopping" style="aspect-ratio:4/3;object-position:center 60%"></div>
+      <div>
+        <div class="val"><div class="num">R$ 51.000</div><b>Divulgação nos 2 lavatórios</b><span>jul/2021 a jul/2026 · 5 anos</span></div>
+        <p>Cinco anos de marca Digão à vista de todo mundo que passa pela praça de alimentação. Com a renovação, a divulgação segue até 2031.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -262,6 +276,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 {
 const brl=v=>'R$ '+v.toLocaleString('pt-BR');
 const inv=[
+ ['jul/21 a jul/26','Marca nos 2 lavatórios da praça','Marketing',51000],
  ['jul/2023','Nova branding','Marketing',8000],
  ['jul/2025','7 TVs de 50"','Investimento',16000],
  ['jul/2026','Totem','Investimento',10000],
